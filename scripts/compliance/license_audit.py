@@ -116,6 +116,8 @@ def parse_requirement_name(raw_line: str) -> str | None:
     line = raw_line.strip()
     if not line or line.startswith("#"):
         return None
+    if line.startswith("-"):
+        return None
     if line.startswith("git+"):
         return None
 

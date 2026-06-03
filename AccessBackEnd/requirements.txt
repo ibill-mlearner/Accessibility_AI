@@ -8,8 +8,11 @@ pytest>=8.0,<9.0
 huggingface-hub>=0.24,<1.0
 accelerate>=0.34,<2.0
 transformers>=4.44,<5.0
+# Transformers uses PyTorch for local model inference; install the CUDA-enabled
+# PyTorch wheel instead of the CPU-only wheel so Hugging Face models can use NVIDIA GPUs.
+--extra-index-url https://download.pytorch.org/whl/cu121
 langchain-core>=0.2,<1.0
 langchain-community>=0.2,<1.0
-torch>=2.2,<3.0
+torch==2.5.1+cu121
 marshmallow>=3.22,<4.0
 git+https://github.com/ibill-mlearner/ai-pipeline-thin.git
